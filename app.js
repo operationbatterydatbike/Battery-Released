@@ -8,7 +8,7 @@
  */
 
 const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwrMxubJ6qHATiuSloD9RE3z19zqaDSbWjNZPbDr1Ad4Ut2ZT9aRJnyviaWS1VdVZzJ/exec";
-const RANGE_MODEL_URL ="https://script.google.com/macros/s/AKfycbzDC2wUH3bth4QHDLKsE5iGcaaQSs_CN8Bnf4qlM_mXJbJZkH6YMXuDSIauIiCj7NImgw/exec";
+const RANGE_MODEL_URL ="https://script.google.com/macros/s/AKfycbxs50IONlZUZyAl1p1BrIyRN6e0X6G-QEoWTH7-djcAVMHfiTgUMSVB0ks3dXp-pedK0w/exec";
 let scanner = null;
 let scanning = false;
 let lastScanned = "";
