@@ -7,7 +7,7 @@
  * 3. Trang web phải chạy HTTPS để camera hoạt động trên điện thoại.
  */
 
-const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzlKZzavXV4KD1akanwpskcqTIr5qd381Q1U0BZW0B1qwyw6EG0UCZm_KsXwc2deg15/exec";
+const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwrMxubJ6qHATiuSloD9RE3z19zqaDSbWjNZPbDr1Ad4Ut2ZT9aRJnyviaWS1VdVZzJ/exec";
 const RANGE_MODEL_URL ="https://script.google.com/macros/s/AKfycbzDC2wUH3bth4QHDLKsE5iGcaaQSs_CN8Bnf4qlM_mXJbJZkH6YMXuDSIauIiCj7NImgw/exec";
 let scanner = null;
 let scanning = false;
