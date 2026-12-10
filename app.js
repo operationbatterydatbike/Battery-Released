@@ -20,7 +20,41 @@ const qrResult = document.getElementById("qrResult");
 const saveStatus = document.getElementById("saveStatus");
 const readerMessage = document.getElementById("readerMessage");
 const statusDot = document.getElementById("statusDot");
+let range;
 
+async function getRangeModel() {
+    try {
+        const response = await fetch(RANGE_MODEL_URL);
+
+        if (!response.ok) {
+            throw new Error(`HTTP Error: ${response.status}`);
+        }
+
+        range = await response.json();
+        return range;
+
+    } catch (error) {
+        console.error("Lỗi:", error);
+        throw error;
+    }
+}
+
+async function getModel(number) {
+    if (!range) {
+        await getRangeModel();
+    }
+
+    const result = range.find((row, index) =>
+        index > 0 &&
+        number >= row[1] &&
+        number <= row[2]
+    );
+
+    if (result) {
+        return result[0];
+    }
+
+    return null;
 function setStatus(message, type = "") {
     saveStatus.textContent = message;
     saveStatus.className = `save-status ${type}`;
@@ -122,7 +156,8 @@ async function saveToGoogleSheet(qrCode) {
 
     const payload = {
         qr: qrCode,
-        timestamp: new Date().toISOString()
+        timestamp: new Date().toISOString(),
+        model: getModel(qrCode)
     };
 
     try {
