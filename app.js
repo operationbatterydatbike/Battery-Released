@@ -20,6 +20,7 @@ const qrResult = document.getElementById("qrResult");
 const saveStatus = document.getElementById("saveStatus");
 const readerMessage = document.getElementById("readerMessage");
 const statusDot = document.getElementById("statusDot");
+
 let range;
 
 async function getRangeModel() {
@@ -55,6 +56,7 @@ async function getModel(number) {
     }
 
     return null;
+}
 function setStatus(message, type = "") {
     saveStatus.textContent = message;
     saveStatus.className = `save-status ${type}`;
