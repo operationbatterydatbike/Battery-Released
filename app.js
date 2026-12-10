@@ -159,7 +159,7 @@ async function saveToGoogleSheet(qrCode) {
     const payload = {
         qr: qrCode,
         timestamp: new Date().toISOString(),
-        model: await getModel(qrCode)
+        model: await getModel(qrCode.split(" ")[1])
     };
 
     try {
