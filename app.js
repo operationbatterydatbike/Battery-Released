@@ -7,7 +7,7 @@
  * 3. Trang web phải chạy HTTPS để camera hoạt động trên điện thoại.
  */
 
-const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxiGw4_6Bquo6p5JQwWomcZdvVXiOfnxwyT82FfEJc5h2CAX42O6br4gdST29y5FjhX/exec";
+const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzlKZzavXV4KD1akanwpskcqTIr5qd381Q1U0BZW0B1qwyw6EG0UCZm_KsXwc2deg15/exec";
 const RANGE_MODEL_URL ="https://script.google.com/macros/s/AKfycbzDC2wUH3bth4QHDLKsE5iGcaaQSs_CN8Bnf4qlM_mXJbJZkH6YMXuDSIauIiCj7NImgw/exec";
 let scanner = null;
 let scanning = false;
@@ -52,7 +52,7 @@ async function getModel(number) {
     );
 
     if (result) {
-        return result[0];
+        return String(result[0]);
     }
 
     return null;
