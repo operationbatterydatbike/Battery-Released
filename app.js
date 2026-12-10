@@ -52,7 +52,7 @@ async function getModel(number) {
     );
 
     if (result) {
-        return String(result[0]);
+        return result[0];
     }
 
     return null;
