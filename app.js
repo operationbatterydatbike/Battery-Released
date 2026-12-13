@@ -23,6 +23,34 @@ const statusDot = document.getElementById("statusDot");
 
 let range;
 
+const CACHE_DURATION = 20 * 60 * 1000; // 10 phút tính bằng mili-giây
+
+// 1. Hàm lưu cache
+function setCache(key, data) {
+  const item = {
+    value: data,
+    expiry: Date.now() + CACHE_DURATION, // Mốc thời gian hết hạn
+  };
+  localStorage.setItem(key, JSON.stringify(item));
+}
+
+// 2. Hàm lấy cache (tự động xóa nếu quá 10 phút)
+function getCache(key) {
+  const itemStr = localStorage.getItem(key);
+  if (!itemStr) return null;
+
+  const item = JSON.parse(itemStr);
+
+  // Kiểm tra xem đã quá hạn chưa
+  if (Date.now() > item.expiry) {
+    localStorage.removeItem(key); // Xóa cache cũ
+    return null;
+  }
+
+  return item.value;
+}
+
+
 async function getRangeModel() {
     try {
         const response = await fetch(RANGE_MODEL_URL);
@@ -31,7 +59,9 @@ async function getRangeModel() {
             throw new Error(`HTTP Error: ${response.status}`);
         }
 
-        range = await response.json();
+        let range = await response.json();
+        setCache("model_range",range);
+        
         return range;
 
     } catch (error) {
@@ -41,9 +71,8 @@ async function getRangeModel() {
 }
 
 async function getModel(number) {
-    if (!range) {
-        await getRangeModel();
-    }
+    let range = getCache("model_range")||await getRangeModel();
+
 
     const result = range.find((row, index) =>
         index > 0 &&
